@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<title>関数の戻り値</title>
+<style>
+
+</style>
+</head>
+<body>
+<h1>1~10で割り切れる数字</h1>
+<p>1,2,3,4,5,6,7,8,9,10で<br>
+割り切れる最小の数値をJavaScriptで求めます。</p>
+<button onclick="show()">結果を見る</button>
+<div>
+    ここに結果が表示されます。
+</div>
+
+<script>
+    function check(num) {
+        for (let j = 1; j <= 10; j++) {
+            if (num % j !=0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function show() {
+        for (let i = 1; i <= 10000; i++) {
+            if (check(i) == true) {
+                document.getElementById("result").innerHTML = "答えは" + i + "です。";
+                break;
+            }
+        }
+    }
+</script>
+</body>
+</html>
