@@ -1,98 +1,228 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>学園祭　模擬店　注文システム</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>からあげ屋さん｜学園祭</title>
 
 <style>
-body {
-    font-family: sans-serif;
-    background: linear-gradient(135deg, #ffe0b2, #ffb36b, #fff0d9);
-    color: #333;
-    margin: 0;
-    padding: 20px;
+* {
+    box-sizing: border-box;
 }
 
-h1 {
-    text-align: center;
-    color: #d2691e;
+body {
+    margin: 0;
+    padding: 25px 15px;
+    font-family: "Arial", "Meiryo", sans-serif;
+    color: #50301e;
+    background:
+        radial-gradient(circle at 10% 20%, #fff1a8 0 5px, transparent 6px),
+        radial-gradient(circle at 90% 70%, #ffd17c 0 6px, transparent 7px),
+        linear-gradient(135deg, #ffb347, #ffdc91, #fff0cc);
+    background-size: 65px 65px, 85px 85px, cover;
 }
 
 .container {
-    max-width: 650px;
+    max-width: 720px;
     margin: auto;
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 2px 10px #ccc;
+}
+
+/* お店の看板 */
+header {
+    background: #d94d25;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    border: 6px solid #ffcf55;
+    border-radius: 25px;
+    box-shadow: 0 8px 0 #a8371a;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 5px 0;
+    text-shadow: 3px 3px #8e2915;
+}
+
+header p {
+    margin: 10px 0 0;
+    color: #fff1b7;
+    font-weight: bold;
+}
+
+.logo {
+    font-size: 48px;
+}
+
+/* 共通カード */
+.card {
+    background: #fffdf7;
+    border: 3px solid #f6c56c;
+    border-radius: 20px;
+    padding: 23px;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 0 rgba(155, 82, 29, 0.18);
 }
 
 h2 {
-    border-left: 5px solid #e99b72;
-    padding-left: 10px;
-    margin-top: 30px;
+    color: #c94b24;
+    font-size: 22px;
+    border-bottom: 3px dashed #f2b45a;
+    padding-bottom: 12px;
+    margin-top: 0;
 }
 
-select, input, button {
+/* 商品選択 */
+label {
+    font-weight: bold;
+    display: block;
+    margin: 12px 0 5px;
+}
+
+select, input {
+    width: 100%;
+    padding: 13px;
     font-size: 16px;
-    padding: 10px;
-    margin: 5px;
+    border: 2px solid #edbd72;
+    border-radius: 12px;
+    background: #fffaf0;
+    color: #50301e;
 }
 
+select:focus, input:focus {
+    outline: 2px solid #ed8a37;
+}
+
+.product-info {
+    background: #fff0d5;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: bold;
+    color: #a94722;
+}
+
+/* ボタン */
 button {
-    background-color: #e98c65;
-    color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 12px;
+    padding: 13px 18px;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 button:hover {
-    background-color: #d66b45;
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+.add {
+    width: 100%;
+    background: #ed692f;
+    color: white;
+    font-size: 18px;
+    margin-top: 15px;
+    box-shadow: 0 4px 0 #ad431e;
+}
+
+.cancel {
+    background: #8c8278;
+    color: white;
+    font-size: 12px;
+    padding: 9px;
+}
+
+.clear {
+    background: #d94d45;
+    color: white;
+    margin-bottom: 12px;
+}
+
+/* メッセージ */
+#message {
+    color: #d83224;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 注文一覧 */
+.table-wrap {
+    overflow-x: auto;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
-}
-
-th,td {
-    border-bottom: 1px solid #ddd;
-    padding: 10px 5px;
-    text-align: center;
+    min-width: 520px;
 }
 
 th {
-    background-color: #fff0e5;
+    background: #ffe5b5;
+    color: #8b4522;
+    padding: 13px 5px;
 }
 
-.cancel {
-    background-color: #888;
-    font-size: 13px;
+td {
+    padding: 13px 5px;
+    text-align: center;
+    border-bottom: 1px solid #f0d8b4;
 }
 
-.clear {
-    background-color: #c94c4c;
+.empty {
+    padding: 25px;
+    color: #a89a88;
 }
 
-#message {
-    color: red;
-    font-weight: bold;
-}
-
+/* お会計 */
 .total {
-    background-color: #fff4e9;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 20px;
+    background: linear-gradient(135deg, #fff0b5, #ffe0a0);
+    border: 3px solid #edbd55;
+    border-radius: 17px;
+    padding: 20px;
+}
+
+.total p {
+    font-size: 17px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+
+.total hr {
+    border: none;
+    border-top: 2px dashed #d7a34b;
 }
 
 .pay {
-    color: #d34e32;
-    font-size: 24px;
+    color: #c83d24;
+    font-size: 25px !important;
+}
+
+.pay span {
+    font-size: 28px;
+}
+
+/* 下の飾り */
+footer {
+    text-align: center;
+    color: #98512a;
     font-weight: bold;
+    padding: 15px;
+}
+
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 16px;
+    }
 }
 </style>
 </head>
@@ -101,74 +231,129 @@ th {
 
 <div class="container">
 
-<h1>からあげ屋さん</h1>
-<p style="text-align: center;">いらっしゃいませ！ご注文はこちらからどうぞ</p>
+<header>
+    <div class="logo">🍗 🍟 🍗</div>
+    <h1>からあげ屋さん</h1>
+    <p>＼ 学園祭限定！揚げたて販売中！ ／</p>
+</header>
 
-<h2>商品を選ぶ</h2>
+<!-- 商品選択 -->
+<div class="card">
 
-<label>商品</label>
-<select id="product">
-    <option value="A">商品A　600円（割引対象）</option>
-    <option value="B">商品B　300円（割引対象）</option>
-    <option value="C">商品C　400円（割引対象外）</option>
-</select>
+    <h2>🛒 商品を選ぶ</h2>
 
-<br>
-<label>数量：</label>
-<input type="number" id="quantity" min="1" max="99" step="1" value="1">
+    <label>商品を選択してください</label>
 
-<button onclick="addOrder()">注文に追加</button>
-<p id="message"></p>
-<h2>注文一覧</h2>
+    <select id="product">
+        <option value="A">🍗 商品A　600円（割引対象）</option>
+        <option value="B">🍟 商品B　300円（割引対象）</option>
+        <option value="C">🥤 商品C　400円（割引対象外）</option>
+    </select>
 
-<button onclick="clearOrder()" class="clear">すべて取り消す</button>
+    <div class="product-info">
+        ✨ 割引対象商品を合計1500円以上買うと200円引き！
+    </div>
 
-<table>
-    <thead>
-        <tr>
-            <th>商品名</th>
-            <th>単価</th>
-            <th>数量</th>
-            <th>小計</th>
-            <th>取り消し</th>
-        </tr>
-    </thead>
+    <label>数量を入力してください</label>
 
-    <tbody id="orderList">
-    </tbody>
-</table>
+    <input type="number" id="quantity"
+           min="1" max="99" step="1" value="1">
 
-<h2>お会計</h2>
-<div class="total">
-    <p>割引対象小計：
-        <span id="discountSubtotal">０</span>円
-    </p>
-    
-    <p>注文小計：
-        <span id="subtotal">０</span>円
-    </p>
+    <button class="add" onclick="addOrder()">
+        🛍️ 注文に追加する
+    </button>
 
-    <p>値引き額：
-        <span id="discount">０</span>円
-    </p>
-    <hr>
+    <p id="message"></p>
 
-    <p class="pay">お支払額：
-        <span id="payment">０</span>円
-    </p>
 </div>
+
+<!-- 注文一覧 -->
+<div class="card">
+
+    <h2>📋 ご注文一覧</h2>
+
+    <button class="clear" onclick="clearOrder()">
+        🗑 すべて取り消す
+    </button>
+
+    <div class="table-wrap">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>商品名</th>
+                    <th>単価</th>
+                    <th>数量</th>
+                    <th>小計</th>
+                    <th>取り消し</th>
+                </tr>
+            </thead>
+
+            <tbody id="orderList">
+            </tbody>
+
+        </table>
+    </div>
+
 </div>
+
+<!-- お会計 -->
+<div class="card">
+
+    <h2>💰 お会計</h2>
+
+    <div class="total">
+
+        <p>
+            <span>割引対象小計</span>
+            <span><span id="discountSubtotal">0</span>円</span>
+        </p>
+
+        <p>
+            <span>注文小計</span>
+            <span><span id="subtotal">0</span>円</span>
+        </p>
+
+        <p>
+            <span>値引き額</span>
+            <span><span id="discount">0</span>円</span>
+        </p>
+
+        <hr>
+
+        <p class="pay">
+            <span>お支払額</span>
+            <span><span id="payment">0</span>円</span>
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    🍗 ご注文ありがとうございます！ 🍗
+    <br>
+    学園祭 からあげ屋さん
+</footer>
+
+</div>
+
 <script>
-    const product = [
-         { id: "A", name: "商品A", price: 600, discount: true },
+
+// 商品データ
+const product = [
+    { id: "A", name: "商品A", price: 600, discount: true },
     { id: "B", name: "商品B", price: 300, discount: true },
     { id: "C", name: "商品C", price: 400, discount: false }
-    ];
-// 注文データを配列で管理
+];
+
+// 注文データ
 let orders = [];
 
-// 数量が正しいか確認する関数
+
+// 数量チェック関数
 function checkQuantity(quantity) {
+
     if (quantity === "" || quantity === null) {
         return false;
     }
@@ -182,13 +367,13 @@ function checkQuantity(quantity) {
     return true;
 }
 
-// 金額を計算する関数
+
+// 金額計算関数
 function calculateTotal() {
 
     let subtotal = 0;
     let discountSubtotal = 0;
 
-    // 注文データを繰り返し処理で集計
     for (let i = 0; i < orders.length; i++) {
 
         const item = orders[i];
@@ -202,17 +387,14 @@ function calculateTotal() {
         }
     }
 
-    // 割引対象小計が1500円以上なら200円引き
     let discount = 0;
 
     if (discountSubtotal >= 1500) {
         discount = 200;
     }
 
-    // 支払額
     let payment = subtotal - discount;
 
-    // 計算結果を返す
     return {
         subtotal: subtotal,
         discountSubtotal: discountSubtotal,
@@ -221,51 +403,58 @@ function calculateTotal() {
     };
 }
 
-// 注文を追加する関数
+
+// 注文追加関数
 function addOrder() {
 
-    const productId = document.getElementById("product").value;
-    const quantity = document.getElementById("quantity").value;
+    const productId =
+        document.getElementById("product").value;
 
-    // 数量のチェック
+    const quantity =
+        document.getElementById("quantity").value;
+
     if (!checkQuantity(quantity)) {
+
         document.getElementById("message").textContent =
             "数量は1～99の整数で入力してください。";
+
         return;
     }
 
-    document.getElementById("message").textContent = "";
-
     const num = Number(quantity);
 
-    // 選択された商品を探す
+    document.getElementById("message").textContent = "";
+
     let selectedProduct = null;
 
     for (let i = 0; i < product.length; i++) {
+
         if (product[i].id === productId) {
             selectedProduct = product[i];
             break;
         }
     }
 
-    // 同じ商品が注文一覧にあるか調べる
     let found = false;
 
     for (let i = 0; i < orders.length; i++) {
 
         if (orders[i].id === productId) {
+
             if (orders[i].quantity + num > 99) {
+
                 document.getElementById("message").textContent =
                     "同じ商品の合計数量は99個までです。";
+
                 return;
             }
+
             orders[i].quantity += num;
             found = true;
             break;
         }
     }
 
-    // まだ注文されていない商品なら追加
     if (found === false) {
 
         orders.push({
@@ -277,16 +466,15 @@ function addOrder() {
         });
     }
 
-    // 画面を更新
     updateDisplay();
 }
 
-// 商品を1個取り消す関数
+
+// 1個取り消す関数
 function cancelOrder(index) {
 
     orders[index].quantity--;
 
-    // 数量が0になったら配列から削除
     if (orders[index].quantity === 0) {
         orders.splice(index, 1);
     }
@@ -294,7 +482,8 @@ function cancelOrder(index) {
     updateDisplay();
 }
 
-// 注文をすべて取り消す関数
+
+// すべて取り消す関数
 function clearOrder() {
 
     orders = [];
@@ -305,13 +494,20 @@ function clearOrder() {
     updateDisplay();
 }
 
-// 注文一覧と金額を表示する関数
+
+// 画面更新関数
 function updateDisplay() {
 
     const list = document.getElementById("orderList");
 
-    // 注文一覧をいったん空にする
     list.innerHTML = "";
+
+    // 注文がないとき
+    if (orders.length === 0) {
+
+        list.innerHTML =
+            "<tr><td colspan='5' class='empty'>まだ注文はありません 🍗</td></tr>";
+    }
 
     // 注文一覧を表示
     for (let i = 0; i < orders.length; i++) {
@@ -325,15 +521,16 @@ function updateDisplay() {
             "<td>" + item.price + "円</td>" +
             "<td>" + item.quantity + "</td>" +
             "<td>" + (item.price * item.quantity) + "円</td>" +
-            "<td><button class='cancel' onclick='cancelOrder(" + i + ")'>1個取り消す</button></td>";
+            "<td><button class='cancel' onclick='cancelOrder(" +
+            i + ")'>1個取り消す</button></td>";
 
         list.appendChild(row);
     }
 
-    // 金額を計算
+    // 金額計算
     const result = calculateTotal();
 
-    // 計算結果を画面に表示
+    // 金額表示
     document.getElementById("discountSubtotal").textContent =
         result.discountSubtotal;
 
@@ -346,6 +543,7 @@ function updateDisplay() {
     document.getElementById("payment").textContent =
         result.payment;
 }
+
 
 // 最初の画面を表示
 updateDisplay();
