@@ -8,7 +8,7 @@
 <style>
 body {
     font-family: sans-serif;
-    background-color: #fff8ed;
+    background: linear-gradient(135deg, #ffe0b2, #ffb36b, #fff0d9);
     color: #333;
     margin: 0;
     padding: 20px;
@@ -73,6 +73,10 @@ th {
     font-size: 13px;
 }
 
+.clear {
+    background-color: #c94c4c;
+}
+
 #message {
     color: red;
     font-weight: bold;
@@ -116,6 +120,8 @@ th {
 <button onclick="addOrder()">注文に追加</button>
 <p id="message"></p>
 <h2>注文一覧</h2>
+
+<button onclick="clearOrder()" class="clear">すべて取り消す</button>
 
 <table>
     <thead>
@@ -248,6 +254,11 @@ function addOrder() {
     for (let i = 0; i < orders.length; i++) {
 
         if (orders[i].id === productId) {
+            if (orders[i].quantity + num > 99) {
+                document.getElementById("message").textContent =
+                    "同じ商品の合計数量は99個までです。";
+                return;
+            }
             orders[i].quantity += num;
             found = true;
             break;
@@ -279,6 +290,17 @@ function cancelOrder(index) {
     if (orders[index].quantity === 0) {
         orders.splice(index, 1);
     }
+
+    updateDisplay();
+}
+
+// 注文をすべて取り消す関数
+function clearOrder() {
+
+    orders = [];
+
+    document.getElementById("message").textContent =
+        "すべての注文を取り消しました。";
 
     updateDisplay();
 }
