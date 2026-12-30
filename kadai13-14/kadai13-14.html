@@ -102,7 +102,7 @@ th {
 
 <h2>商品を選ぶ</h2>
 
-<laber>商品</laber>
+<label>商品</label>
 <select id="product">
     <option value="A">商品A　600円（割引対象）</option>
     <option value="B">商品B　300円（割引対象）</option>
@@ -235,9 +235,9 @@ function addOrder() {
     // 選択された商品を探す
     let selectedProduct = null;
 
-    for (let i = 0; i < products.length; i++) {
-        if (products[i].id === productId) {
-            selectedProduct = products[i];
+    for (let i = 0; i < product.length; i++) {
+        if (product[i].id === productId) {
+            selectedProduct = product[i];
             break;
         }
     }
